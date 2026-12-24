@@ -1,0 +1,11 @@
+Options -Indexes
+
+# Force UTF-8 at Apache level (safe on all hosts including InfinityFree)
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .php .html .css .js .json .txt .xml .svg
+
+# Prevent direct access to sensitive files
+<FilesMatch "\.(enc|key|sql|log|md|gitattributes)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

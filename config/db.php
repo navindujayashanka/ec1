@@ -35,11 +35,14 @@ define('CURRENCY_CODE', 'PKR');
 require_once __DIR__ . '/dev_vault.php';
 $__dbOverride = dev_load_db_override();
 
-define('DB_HOST', $__dbOverride['host'] ?? '127.0.0.1');
-define('DB_PORT', $__dbOverride['port'] ?? '3306');
-define('DB_NAME', $__dbOverride['dbname'] ?? 'novamart_db');
-define('DB_USER', $__dbOverride['user'] ?? 'root');
-define('DB_PASS', $__dbOverride['pass'] ?? '1234');
+// ── Database credentials ───────────────────────────────────────────────────
+// Priority order: encrypted override (set via developer.php) → these defaults.
+// Defaults = local XAMPP. For live hosting, use developer.php to save an encrypted override.
+define('DB_HOST',    $__dbOverride['host']    ?? '127.0.0.1');
+define('DB_PORT',    $__dbOverride['port']    ?? '3306');
+define('DB_NAME',    $__dbOverride['dbname']  ?? 'novamart_db');
+define('DB_USER',    $__dbOverride['user']    ?? 'root');
+define('DB_PASS',    $__dbOverride['pass']    ?? '1234');
 define('DB_CHARSET', $__dbOverride['charset'] ?? 'utf8mb4');
 
 define('GEMINI_API_KEY', 'AQ.Ab8RN6Ijo8AiUoy1QIifQyUvNob6PQqfRGI5X8Z_gdAif6Ifkw');
@@ -63,7 +66,15 @@ define('FREE_SHIPPING_THRESHOLD', 5000.00);
 error_reporting(E_ALL);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
+ini_set('default_charset', 'UTF-8');
+@ini_set('mbstring.internal_encoding', 'UTF-8');
+setlocale(LC_ALL, 'C');           // force C locale — prevents server regional settings from affecting number_format
 date_default_timezone_set('Asia/Karachi');
+
+// Send UTF-8 Content-Type on every HTML request before any output
+if (PHP_SAPI !== 'cli' && !headers_sent()) {
+    header('Content-Type: text/html; charset=utf-8');
+}
 
 foreach (['products', 'payments', 'deliveries', 'avatars'] as $sub) {
     $dir = UPLOAD_DIR . '/' . $sub;

@@ -21,7 +21,8 @@ function url(string $path = ''): string
 
 function money(float|int|string $amount): string
 {
-    return CURRENCY_SYMBOL . ' ' . number_format((float)$amount, 0);
+    // Explicitly pass all four number_format args so server locale never affects output
+    return 'Rs. ' . number_format((float)$amount, 0, '.', ',');
 }
 
 function redirect(string $path): never
